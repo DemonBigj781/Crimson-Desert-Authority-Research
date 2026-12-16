@@ -50,6 +50,15 @@ Keep spawn/registration and action execution as separate timelines. For First Ma
 4. Compare the same ordinary action on the same build under normal conditions and with connectivity unavailable only if supported and safe to do so. Record only local observations. Success without connectivity can establish that the tested action does not require a reachable remote service in that run; it cannot distinguish a direct call, an in-process queue, or local IPC. Failure without connectivity does not by itself establish remote gameplay authority.
 5. Do not forge or replay requests, bypass checks, probe hosted servers or publish offsets, packet contents or identifiers. Keep tests on authorized installations. Use a single session with repeated ordinary actions where feasible rather than repeatedly reloading saves.
 
+## Ghidra research pass
+
+Use the address library as a build-specific index of candidate functions, not as a specification of what the game does. A symbol label or a static cross-reference is a lead, not proof that an action reaches it. A function called “server” also does not, on its own, identify a network boundary.
+
+1. Work from the preserved backup executable, record its build and fingerprint, and match the library revision to that exact build. Keep the imported binary unmodified.
+2. In Ghidra, compare the caller/callee relationships for the stock NPC interaction and cargo control against the timeline above. Keep the presentation, dispatch, gameplay validation, state update, and feedback candidates separate; do not assume each action passes through all five.
+3. Compare that static map with the existing authorized local traces first. Ghidra's [static/dynamic mapping guide](https://ghidra.re/ghidra_docs/GhidraClass/Debugger/A6-MemoryMap.html) explains why the running module and analyzed executable must match. Mark any gap the current trace cannot resolve rather than treating silence as rejection.
+4. The first useful observation point is the one that reduces the largest ambiguity: for First Mate, can the observer see a successful stock NPC action reach gameplay handling? For cargo, can it separate seeing a request from seeing the source/destination change actually commit? No new runtime hook, packet capture, or mod deployment is needed to build the static map.
+
 ## Deployment gate
 
 Publish conclusions per action and per build, not for the engine as a whole. Promote a claim only when a second controlled run confirms it. Before either mod resumes deployment, demonstrate the intended stock and modded gameplay outcome, identify where validation is observed (or mark it unknown), distinguish a committed change from visual feedback, and recheck after a build update. A prompt, button animation or successful compile alone does not pass.
