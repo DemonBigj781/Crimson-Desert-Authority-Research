@@ -13,6 +13,10 @@ An unofficial, documentation-only study of how Crimson Desert turns a UI action 
 - The author of the [Native Server co-op alpha](https://github.com/ByJunter/CrimsonDesertMultiplayer-NativeServer) documents a second player joining through the game's internal server on build 1.0.0.2976. This is a build-specific, third-party demonstration, not an official multiplayer feature or a verification of First Mate or cargo behavior on our backup build.
 - Pearl Abyss identifies [BlackSpace as the engine behind Crimson Desert](https://crimsondesert.pearlabyss.com/en-us/News/Notice/Detail?_boardNo=40). The publisher's [Black Desert franchise release](https://www.pearlabyss.com/en-US/Board/Detail?_boardNo=12862) discusses BlackSpace in connection with its newer titles. These statements do not establish that Black Desert Online runs the identical engine or that the two titles share the same interaction implementation.
 
+## Early modding tool lineage
+
+Black Desert's archive tools were an early starting point for Crimson Desert modders. In a [March 2026 archive research thread](https://reshax.com/topic/18908-need-help-extracting-paz-pamt-files-from-crimson-desert-blackspace-engine/page/2/), a contributor reports trying existing Black Desert tools and encountering errors. The same discussion points to new Crimson Desert tooling; [MrIkso's CrimsonDesertTools](https://github.com/MrIkso/CrimsonDesertTools) is a dedicated example. The evidence supports a shared starting point for tooling and format research, not broad drop-in compatibility, direct source-code descent for every tool, or an identical runtime interaction sequence.
+
 ## Evidence ledger
 
 | Case | Observed on the backup installation | Not established |
