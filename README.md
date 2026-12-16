@@ -59,6 +59,20 @@ Use the address library as a build-specific index of candidate functions, not as
 3. Compare that static map with the existing authorized local traces first. Ghidra's [static/dynamic mapping guide](https://ghidra.re/ghidra_docs/GhidraClass/Debugger/A6-MemoryMap.html) explains why the running module and analyzed executable must match. Mark any gap the current trace cannot resolve rather than treating silence as rejection.
 4. The first useful observation point is the one that reduces the largest ambiguity: for First Mate, can the observer see a successful stock NPC action reach gameplay handling? For cargo, can it separate seeing a request from seeing the source/destination change actually commit? No new runtime hook, packet capture, or mod deployment is needed to build the static map.
 
+## Documentation for future retrieval
+
+The research repository is the source of truth; no AI service or vector database is required yet. Store future findings as one short Markdown record per build, interaction, and claim. Use stable filenames such as `findings/<build>/<interaction>/<claim-id>.md` and link related records rather than mixing versions. Each record should repeat its scope even if retrieved out of context.
+
+| Field | What to capture |
+|---|---|
+| Claim ID and title | Stable key and a plain-language statement. |
+| Scope | Executable build, install track, observed connectivity, interaction, stock or modded. |
+| Side and sequence | Client, server/gameplay authority, boundary, or unknown; one event per row with order and correlation when known. |
+| Evidence and status | Source links or sanitized excerpts; distinguish observed, inferred, and unknown. Record what the probe covered. |
+| Limits and relations | Counterexamples, missing steps, separate controls, and links to records that update or supersede this one. |
+
+A future retrieval system should cite the Markdown record, prefer the requested build, flag contradictions, and answer “not verified” when evidence only covers another build or another side. Keep proposed sequences and external mod observations labeled as such; they must not become verified facts just because a model retrieved them. Keep private captures, identifiers, and proprietary data out of the public corpus.
+
 ## Deployment gate
 
 Publish conclusions per action and per build, not for the engine as a whole. Promote a claim only when a second controlled run confirms it. Before either mod resumes deployment, demonstrate the intended stock and modded gameplay outcome, identify where validation is observed (or mark it unknown), distinguish a committed change from visual feedback, and recheck after a build update. A prompt, button animation or successful compile alone does not pass.
