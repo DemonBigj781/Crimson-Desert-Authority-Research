@@ -22,6 +22,22 @@ An unofficial, documentation-only study of how Crimson Desert turns a UI action 
 
 These captures are build-specific and do not yet locate the authoritative validation or commit for either mod. Raw logs, personal information, game assets, executables and unpublished mod code are not included.
 
+## Document the sequence on both sides
+
+This is a sequence study, not a list of client hooks. For each stock action and build, maintain a timeline with one row per observed event. An example **recording template**, not a claim about the actual order:
+
+| Event to look for | Side | What would count as evidence |
+|---|---|---|
+| Prompt available and input received | Client | Record prompt state and input independently. |
+| Action handed off | Client → server | Correlate the observed handoff with the action. A button animation is not evidence of delivery. |
+| Request received and checked | Server | Distinguish receipt from validation. Record accept, reject, defer, or unknown only when supported by the observation. |
+| Gameplay state committed | Server / state owner | Record the first verified gameplay state change and identify the owner where possible. |
+| Result reflected back | Server → client / client | Distinguish returned result or replicated state from a speculative or locally rendered UI change. |
+
+Record an event index, clock source, relative monotonic timestamp, actor or transaction correlation within the run, state before/after, and an evidence reference. Mark stages **observed**, **inferred**, or **not captured**. Report partial order when clocks cannot be aligned; do not infer causation from timestamps alone. A UI change may precede a commit, a result may arrive as a state update rather than a separate reply, and a rejected or deferred action may never commit.
+
+Keep spawn/registration and action execution as separate timelines. For First Mate, track actor registration, option registration, prompt exposure, and then the activation sequence. For cargo, distinguish advisory UI checks from validation by the state owner, source/destination changes, and UI refresh. Compare the two only after documenting each on its own.
+
 ## Verification plan
 
 1. Leave both mods paused. The goal is not to prove client/server roles exist again, but to trace where each action is validated and committed on our build. Start with stock actions: one known-good pier cargo transfer and one routine NPC action with an observable outcome. Calibrate each observer against a known success before interpreting silence.
